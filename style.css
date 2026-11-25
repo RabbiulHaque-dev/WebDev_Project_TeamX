@@ -34,35 +34,62 @@ button
     background-color: #333333;
     color: white;
     padding: 12px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+button:hover {
+    transform: scale(1.05);
+    background-color: #555577;
 }
 
-.Villain
-{
-    position: Relative;
+
+.Villain {
+    position: relative;
     height: 50vh;
+    min-height: 300px;
+    width: 100%;
+    overflow: hidden;
 }
-.Villain > h1
-{
+
+.Villain > h1 {
     position: absolute;
-    padding: 0%;
-    margin: auto;
-    border: solid 0.001ch rgb(240, 248, 255);
-    background-color: antiquewhite;
     bottom: 0;
+    left: 0;
+    padding: 10px;
+    margin: 0;
+    background-color: antiquewhite;
+    z-index: 2;
 }
-.Villain > img
-{
+
+.Villain > img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-    
 }
-.Villain > nav
-{
-    position:absolute ;
-    left: 0%;
-    right: 0%;
+
+header {
+    position: relative;
+    width: 100%;
+}
+
+nav {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    background-color: #25243B;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
 }
 html
 {
@@ -77,4 +104,71 @@ body
     text-align: left;
     color: #333333;
 
+}
+main {
+    position: relative;
+    z-index: 1;
+    background-color: rgb(240, 248, 255);
+    padding: 20px;
+}
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+nav a:hover {
+    color: #FFD700;
+    transition: 0.3s ease;
+}
+.home-cards {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.home-cards button {
+    flex: 1;
+    min-width: 250px;
+}
+/* Mobile devices */
+@media screen and (max-width: 599px) {
+
+    .home-cards {
+        flex-direction: column;
+    }
+
+    .Villain {
+        height: 30vh;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+}
+
+/* Tablets */
+@media screen and (min-width: 600px) and (max-width: 1024px) {
+
+    .Villain {
+        height: 40vh;
+    }
+
+    .home-cards {
+        flex-wrap: wrap;
+    }
+}
+
+/* Desktop */
+@media screen and (min-width: 1025px) {
+
+    .Villain {
+        height: 50vh;
+    }
 }
